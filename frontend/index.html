@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agentic Research Digest</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 500px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Agentic Research Digest</h2>
+    <p>Generate an AI-powered research digest using Motia workflows.</p>
+
+    <input id="topic" placeholder="Enter topic (e.g. AI, Web3, ML)" />
+    <button onclick="runDigest()">Run Digest</button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    async function runDigest() {
+      const topic = document.getElementById('topic').value;
+      const statusEl = document.getElementById('status');
+
+      if (!topic) {
+        statusEl.innerText = 'Please enter a topic.';
+        return;
+      }
+
+      statusEl.innerText = 'Starting digest workflow...';
+
+      try {
+        const response = await fetch('http://localhost:3000/run-digest', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ topic })
+        });
+
+        const data = await response.json();
+        statusEl.innerText = data.status;
+      } catch (err) {
+        statusEl.innerText = 'Error calling backend.';
+      }
+    }
+  </script>
+
+</body>
+</html>

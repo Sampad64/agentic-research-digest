@@ -1,0 +1,12 @@
+{
+    "name": "research_digest",
+    "trigger": {
+      "type": "http",
+      "method": "POST",
+      "path": "/run-digest"
+    },
+    "steps": [
+      { "name": "fetchArticles" }
+    ]
+  }
+  
